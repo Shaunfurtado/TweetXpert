@@ -1,0 +1,7 @@
+@import './base.css';
+@import 'tailwindcss';
+@tailwind utilities;
+@plugin "daisyui" {
+    themes: caramellatte --default, halloween --prefersdark;
+    exclude: rootscrollgutter, scrollbar, rootcolor;
+}

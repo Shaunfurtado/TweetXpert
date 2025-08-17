@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "TweetXpert",
+    "version": "1.0",
+    "description": "AI-powered Twitter content creation and analysis",
+    "permissions": ["tabs", "activeTab", "storage", "scripting", "downloads", "clipboardRead", "clipboardWrite"],
+    "host_permissions": ["*://*/*"],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": ["*://*/*","https://*.twitter.com/*", "https://x.com/*"],
+        "js": ["content.js", "analyzeProfile.js"]
+      }
+    ],
+    "action": {
+      "default_icon": "icon.png"
+    },
+    "web_accessible_resources": [{
+    "resources": ["html2canvas.min.js","index.html","api.js"],
+    "matches": ["<all_urls>","https://*.twitter.com/*", "https://x.com/*"]
+  }]
+}
